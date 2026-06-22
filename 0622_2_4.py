@@ -12,7 +12,7 @@ pivot_df = df_clean.groupby(['일자', '통합 분류1']).size().unstack(fill_va
 
 daily_total_articles = pivot_df.sum(axis=1) #총 기사 수
 total_articles = daily_total_articles.sum()  
-target_chunks = 30                           
+target_chunks = 12                          
 
 
 visual_threshold = total_articles / target_chunks

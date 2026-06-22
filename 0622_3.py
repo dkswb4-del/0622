@@ -5,7 +5,7 @@ import seaborn as sns
 file_path = './원본/한국언론진흥재단_뉴스빅데이터_메타데이터_노인_20011231.csv' 
 df = pd.read_csv(file_path, encoding='cp949')
 
-df_clean = df[['일자', '통합 분류1']].dropna()
+df_clean = df[['일자', '통합 분류1']].dropna() # 결축치 빼기
 
 pivot_df = df_clean.groupby(['일자', '통합 분류1']).size().unstack(fill_value=0)
 # 날짜별 통합 분류1의 값이 같은 것들을 모아 수를 세어서 통합 분류1의 값을 컬럼으로 해서 값을 넣어 표를 만들어라
@@ -15,8 +15,13 @@ plt.rc('font', family='Malgun Gothic')
 plt.rcParams['axes.unicode_minus'] = False
 
 daily_total_articles = pivot_df.sum(axis=1) #총 기사 수
+
+print(f"{daily_total_articles} 시리즈")
+
+
 total_articles = daily_total_articles.sum()  
-target_chunks = 30                           
+print(f"총합계건수 : {daily_total_articles} ")
+target_chunks = 12                           
 
 
 visual_threshold = total_articles / target_chunks
@@ -26,6 +31,7 @@ visual_threshold = total_articles / target_chunks
 이제 축약된 날짜 X 축으로 시각화를 할 것인데
 통합 분류1의 값을 기사 비율로 표현 3위까지만
 """
+
 
 date_mapping = {}
 current_group_start = None
@@ -51,7 +57,7 @@ if current_group_start is not None:
 pivot_df['결합_일자'] = pivot_df.index.map(date_mapping)
 compressed_df = pivot_df.groupby('결합_일자').sum()
 
-print(pivot_df)
+print(compressed_df)
 
 # ====================================================
 # 2. 전체 기간 기준 상위 3개 카테고리만 추출 및 비율 변환
